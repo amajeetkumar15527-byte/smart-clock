@@ -1,0 +1,73 @@
+<!DOCTYPE html> <html lang="en"> <head> 
+<meta charset="UTF-8"> <meta 
+name="viewport" 
+content="width=device-width, 
+initial-scale=1.0"> <title>Smart 
+Clock</title> <style> * {
+    margin: 0; padding: 0; box-sizing: 
+    border-box;
+}
+body { background: #080d1c; color: white; 
+    font-family: Arial, sans-serif; 
+    min-height: 100vh; display: flex; 
+    justify-content: center; align-items: 
+    center;
+}
+.clock { width: 90%; max-width: 500px; 
+    text-align: center; padding: 35px 15px; 
+    border: 1px solid #263b69; 
+    border-radius: 25px; background: 
+    #111a30;
+    box-shadow: 0 0 30px #123c75;
+}
+h1 { color: #49aaff; margin-bottom: 35px;
+}
+#time {
+    font-size: clamp(48px, 12vw, 75px); 
+    font-weight: bold; color: #56baff; 
+    text-shadow: 0 0 20px #168aff;
+}
+#date {
+    margin-top: 18px; font-size: 19px; 
+    color: #c4d8ff;
+}
+#day {
+    margin-top: 10px; color: #7cafff; 
+    font-size: 17px;
+}
+.footer { margin-top: 35px; color: #8295b8;
+}
+</style> </head> <body> <div class="clock"> 
+<h1>SMART CLOCK</h1> <div 
+id="time">00:00:00</div> <div 
+id="date">Loading Date...</div> <div 
+id="day">Loading Day...</div> <div 
+class="footer">
+    POWERED BY SMART CLOCK </div> </div> 
+<script> function updateClock() {
+    let now = new Date(); let time = 
+    now.toLocaleTimeString('en-IN', {
+        hour12: true, hour: '2-digit', 
+        minute: '2-digit', second: 
+        '2-digit'
+    });
+    let date = 
+    now.toLocaleDateString('en-IN', {
+        day: 'numeric', month: 'long', 
+        year: 'numeric'
+    });
+    let day = 
+    now.toLocaleDateString('en-IN', {
+        weekday: 'long'
+    });
+    document.getElementById("time").innerText 
+    = time; 
+    document.getElementById("date").innerText 
+    = date; 
+    document.getElementById("day").innerText 
+    = day;
+}
+setInterval(updateClock, 1000); 
+updateClock(); </script> </body>
+</html>
+
